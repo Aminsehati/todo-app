@@ -5,6 +5,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useQuery } from "convex/react";
 import { LinearGradient } from "expo-linear-gradient";
 import { View, Text } from "react-native";
+import LoadingSpinner from "./LoadingSpinner";
 
 export default function Header() {
   const { colors } = useTheme();
@@ -13,7 +14,11 @@ export default function Header() {
 
   const todos = useQuery(api.todos.getTodos);
 
-  console.log({ todos });
+  const isLoading = todos === undefined;
+
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
 
   const totalCount = todos?.length || 0;
   const completedCount = todos
