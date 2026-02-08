@@ -38,7 +38,8 @@ export const createSettingsStyles = (colors: ColorScheme) => {
     content: {
       paddingHorizontal: 20,
       gap: 20,
-      paddingBottom: 120,
+      // paddingBottom: 120,
+      paddingBottom: 20,
     },
     section: {
       borderRadius: 20,
